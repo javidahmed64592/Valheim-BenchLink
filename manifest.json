@@ -1,7 +1,7 @@
 {
   "name": "BenchLink",
-  "description": "Link nearby crafting stations into clusters so any bench's range counts for every bench type in the cluster.",
-  "version_number": "1.0.1",
+  "description": "Link nearby crafting stations into clusters so one of each bench covers your whole base. Inside a cluster, every bench's build range counts for every bench type in it.",
+  "version_number": "1.1.0",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2360",
     "ValheimModding-Jotunn-2.30.3"

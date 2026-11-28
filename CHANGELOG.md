@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
-- If a game update breaks part of the mod, only that part turns off and the rest keeps working: the cluster highlight (Shift+E), the range ring on floors and the duplicate station notice can each turn off while linked stations still extend the build range. The log says which part is off, in one line. If linking itself breaks, the whole mod turns off cleanly instead of throwing errors.
-- New `DisabledFeatures` setting under `[Debug]`, for testing: turns parts of the mod off by name.
+- **Safer after game updates:** if an update breaks the cluster highlight, the range ring or the duplicate station notice, only that part turns off and the log says which, in one line; linked stations still extend the build range. If linking itself breaks, the whole mod turns off cleanly instead of throwing errors.
+- **Debug setting:** the new `DisabledFeatures` setting under `[Debug]` turns parts of the mod off by name, for testing.
 - Updated Jotunn to 2.30.3.
 
 ## 1.0.1
