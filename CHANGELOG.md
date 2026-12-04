@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- The mod's safety net for game updates no longer wraps the game's item and prefab startup methods, which Jotunn tracks; doing so could drop the game to a few frames a second. Nothing changes in play.
+
 ## 1.1.0
 
 - **Safer after game updates:** if an update breaks the cluster highlight, the range ring or the duplicate station notice, only that part turns off and the log says which, in one line; linked stations still extend the build range. If linking itself breaks, the whole mod turns off cleanly instead of throwing errors.
