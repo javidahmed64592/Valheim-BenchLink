@@ -35,6 +35,7 @@ The minimap and the large map show the area each cluster covers: gold for linked
 
 Settings are in the BepInEx config file `javidahmed64592.benchlink.cfg`.
 Settings marked "(Synced with server)" use the server's values when the server has the mod installed.
+Changes saved to the file apply straight away, in game or on a server; a server sends its synced settings to every player.
 `DisabledFeatures` under `[Debug]` is for testing: it turns parts of the mod off by name. Leave it empty to play normally.
 
 ## Compatibility
