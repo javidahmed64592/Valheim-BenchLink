@@ -39,6 +39,7 @@ public class BenchLinkPlugin : BaseUnityPlugin
         }
 
         CommandManager.Instance.AddConsoleCommand(new BenchLinkCommand());
+        ConfigReload.Watch(this, Logger);
     }
 
     private void Update()
@@ -59,6 +60,7 @@ public class BenchLinkPlugin : BaseUnityPlugin
         _indicator.Hide();
         ClusterHighlight.Stop();
         CoverageMap.Destroy();
+        ConfigReload.Stop();
         _harmony?.UnpatchSelf();
     }
 }
