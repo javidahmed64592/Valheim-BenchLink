@@ -31,7 +31,7 @@ public class StationGraphTests
     [Fact]
     public void SampledAreasMatchTheFortyMetreExample()
     {
-        var graph = new StationGraph([Station(0, 36, Workbench), Station(40, 38, Forge)], 2.5f);
+        StationGraph graph = new([Station(0, 36, Workbench), Station(40, 38, Forge)], 2.5f);
 
         (double vanilla, double linked) = graph.EstimateAreas(0, 1_000_000);
 
@@ -63,7 +63,7 @@ public class StationGraphTests
     [Fact]
     public void FarApartStationsAreSeparateClusters()
     {
-        var graph = new StationGraph([Station(0, 36, Workbench), Station(80, 38, Forge)], 0f);
+        StationGraph graph = new([Station(0, 36, Workbench), Station(80, 38, Forge)], 0f);
 
         Assert.Equal(2, graph.ClusterCount);
         Assert.NotEqual(graph.ClusterOf(0), graph.ClusterOf(1));
@@ -73,7 +73,7 @@ public class StationGraphTests
     public void LinkingIsTransitive()
     {
         // A-B and B-C are linked, A-C (60 m) is not.
-        var graph = new StationGraph(
+        StationGraph graph = new(
             [Station(0, 36, Workbench), Station(30, 36, Forge), Station(60, 36, Stonecutter)], 0f);
 
         Assert.Equal(1, graph.ClusterCount);
@@ -83,7 +83,7 @@ public class StationGraphTests
     [Fact]
     public void FindLinkedServesPointsCoveredByAnyMemberOfTheCluster()
     {
-        var graph = new StationGraph([Station(0, 36, Workbench), Station(30, 38, Forge)], 0f);
+        StationGraph graph = new([Station(0, 36, Workbench), Station(30, 38, Forge)], 0f);
 
         // 60 m out is only inside the forge's circle, yet a workbench serves it through the link.
         Assert.Equal(0, graph.FindLinked(60f, 0f, Workbench));
@@ -93,7 +93,7 @@ public class StationGraphTests
     [Fact]
     public void FindLinkedFailsOutsideEveryCircleOrWithoutTheType()
     {
-        var graph = new StationGraph([Station(0, 36, Workbench), Station(30, 38, Forge)], 0f);
+        StationGraph graph = new([Station(0, 36, Workbench), Station(30, 38, Forge)], 0f);
 
         Assert.Equal(-1, graph.FindLinked(200f, 0f, Workbench));
         Assert.Equal(-1, graph.FindLinked(10f, 0f, Stonecutter));
@@ -103,7 +103,7 @@ public class StationGraphTests
     public void FindLinkedIgnoresStationsInOtherClusters()
     {
         // The point is in the workbench's circle, but the only forge belongs to a different cluster.
-        var graph = new StationGraph([Station(0, 36, Workbench), Station(200, 38, Forge)], 0f);
+        StationGraph graph = new([Station(0, 36, Workbench), Station(200, 38, Forge)], 0f);
 
         Assert.Equal(-1, graph.FindLinked(10f, 0f, Forge));
     }
@@ -112,7 +112,7 @@ public class StationGraphTests
     public void FindLinkedReturnsTheNearestStationOfTheType()
     {
         // Two separate clusters, each with a workbench; the point is covered by both forges' clusters.
-        var graph = new StationGraph(
+        StationGraph graph = new(
             [Station(0, 36, Workbench), Station(30, 38, Forge), Station(100, 36, Workbench), Station(70, 38, Forge)], 0f);
 
         Assert.Equal(2, graph.FindLinked(85f, 0f, Workbench));
@@ -123,7 +123,7 @@ public class StationGraphTests
     public void SecondStationOfATypeDoesNotJoinTheCluster()
     {
         // A second workbench at the edge of the first cluster would otherwise pull it 30 m further out.
-        var graph = new StationGraph(
+        StationGraph graph = new(
             [Station(0, 36, Workbench), Station(30, 38, Forge), Station(60, 36, Workbench)], 0f);
 
         Assert.False(graph.IsDuplicate(0));
@@ -136,7 +136,7 @@ public class StationGraphTests
     [Fact]
     public void DuplicateStillWorksAsVanilla()
     {
-        var graph = new StationGraph(
+        StationGraph graph = new(
             [Station(0, 36, Workbench), Station(30, 38, Forge), Station(60, 36, Workbench)], 0f);
 
         // 90 m out is only in the duplicate workbench's own circle: it serves workbench pieces, not forge pieces.
@@ -147,7 +147,7 @@ public class StationGraphTests
     [Fact]
     public void ChainOfDuplicatesCannotExtendACluster()
     {
-        var graph = new StationGraph(
+        StationGraph graph = new(
             [
                 Station(0, 36, Workbench),
                 Station(30, 38, Forge),
@@ -166,7 +166,7 @@ public class StationGraphTests
     public void HigherRangeDuplicateTakesTheSlot()
     {
         // The upgraded workbench (40 m) outranks the 36 m one, so it is the linked one.
-        var graph = new StationGraph([Station(0, 36, Workbench), Station(30, 38, Forge), Station(60, 40, Workbench)], 0f);
+        StationGraph graph = new([Station(0, 36, Workbench), Station(30, 38, Forge), Station(60, 40, Workbench)], 0f);
 
         Assert.True(graph.IsDuplicate(0));
         Assert.False(graph.IsDuplicate(2));
@@ -177,7 +177,7 @@ public class StationGraphTests
     public void StationLinkingTwoClustersWithTheSameTypeJoinsTheNearest()
     {
         // Two workbench + forge clusters, with a stonecutter in range of both forges but nearer the first.
-        var graph = new StationGraph(
+        StationGraph graph = new(
             [
                 Station(0, 36, Workbench),
                 Station(30, 38, Forge),
@@ -196,7 +196,7 @@ public class StationGraphTests
     [Fact]
     public void LaterStationOfAnExistingTypeIsADuplicate()
     {
-        var graph = new StationGraph(
+        StationGraph graph = new(
             [Station(0, 36, Workbench), Station(30, 38, Forge), Station(60, 36, Workbench, 5)], 0f);
 
         Assert.True(graph.IsDuplicate(2));
@@ -206,7 +206,7 @@ public class StationGraphTests
     public void EarlierBuiltStationKeepsTheSlotOnEqualRange()
     {
         // The new workbench is further left, which used to let it win the tie.
-        var graph = new StationGraph(
+        StationGraph graph = new(
             [Station(-10, 36, Workbench, 9), Station(0, 36, Workbench, 1), Station(20, 38, Forge, 2)], 0f);
 
         Assert.True(graph.IsDuplicate(0));
@@ -217,7 +217,7 @@ public class StationGraphTests
     [Fact]
     public void FindPrimaryCoveringSkipsDuplicates()
     {
-        var graph = new StationGraph(
+        StationGraph graph = new(
             [Station(0, 36, Workbench), Station(30, 38, Forge), Station(60, 40, Workbench)], 0f);
 
         Assert.True(graph.HasDuplicates);
@@ -231,8 +231,8 @@ public class StationGraphTests
         StationNode[] stations = [Station(0, 36, Workbench), Station(30, 38, Forge), Station(60, 36, Workbench)];
         StationNode[] reversed = [stations[2], stations[1], stations[0]];
 
-        var forward = new StationGraph(stations, 0f);
-        var backward = new StationGraph(reversed, 0f);
+        StationGraph forward = new(stations, 0f);
+        StationGraph backward = new(reversed, 0f);
 
         Assert.Equal(forward.IsDuplicate(2), backward.IsDuplicate(0));
         Assert.Equal(forward.IsDuplicate(0), backward.IsDuplicate(2));
@@ -241,7 +241,7 @@ public class StationGraphTests
     [Fact]
     public void CoverageMaskFollowsTheClusterBounds()
     {
-        var graph = new StationGraph([Station(0, 10, Workbench), Station(15, 10, Forge)], 6f);
+        StationGraph graph = new([Station(0, 10, Workbench), Station(15, 10, Forge)], 6f);
 
         (float minX, float minZ, float maxX, float maxZ) = graph.ClusterBounds(0);
         Assert.Equal((-10f, -10f, 25f, 10f), (minX, minZ, maxX, maxZ));
