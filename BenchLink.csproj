@@ -10,11 +10,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- The unit tests have their own project; keep them out of the mod build. -->
-    <Compile Remove="tests/**" />
-  </ItemGroup>
-
-  <ItemGroup>
     <!-- Lets `dotnet build` target net472 on Linux without a Windows targeting pack. -->
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <!-- Build-time publicizer: makes private fields/methods on game assemblies visible
